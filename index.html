@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madhanakant K.K | Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --primary:#ef4444;
+    --secondary:#f97316;
+    --dark:#0f172a;
+    --card:#1e293b;
+    --light:#020617;
+    --text:#e2e8f0;
+    --muted:#94a3b8;
+}
+body{
+    background:linear-gradient(135deg,#020617,#0f172a,#111827);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+}
+
+/* Header */
+
+header{
+    position:sticky;
+    top:0;
+    backdrop-filter:blur(18px);
+    background:rgba(15,23,42,.75);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    z-index:1000;
+}
+nav{
+    max-width:1200px;
+    margin:auto;
+    padding:18px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+    color:white;
+    letter-spacing:2px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--primary);
+}
+/* Hero */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+.hero-content{
+    max-width:900px;
+    width:100%;
+}
+.hero::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#ef4444;
+    filter:blur(180px);
+    opacity:.18;
+    border-radius:50%;
+    top:-120px;
+    left:-100px;
+    animation:move1 10s infinite alternate;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:#3b82f6;
+    filter:blur(180px);
+    opacity:.18;
+    border-radius:50%;
+    bottom:-150px;
+    right:-100px;
+    animation:move2 12s infinite alternate;
+}
+
+@keyframes move1{
+
+0%{transform:translate(0,0);}
+100%{transform:translate(120px,100px);}
+
+}
+
+@keyframes move2{
+
+0%{transform:translate(0,0);}
+100%{transform:translate(-120px,-100px);}
+
+}
+
+.hero h1{
+    color:white;
+    line-height:1.2;
+    margin-bottom:15px;
+}
+
+.section-title{
+    text-align:center;
+    color:white;
+    margin-bottom:40px;
+    font-size:2rem;
+}
+.hero span{
+    color:var(--primary);
+}
+
+.hero h2{
+    font-size:clamp(1.1rem,3vw,2rem);
+    color:var(--primary);
+    min-height:60px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:clamp(1rem,2vw,1.2rem);
+    margin-bottom:25px;
+}
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    color:white;
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+    padding:15px 35px;
+    border-radius:50px;
+    font-weight:600;
+    font-size:16px;
+    letter-spacing:.5px;
+    box-shadow:0 12px 30px rgba(239,68,68,.35);
+    transition:.4s ease;
+}
+
+.btn:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 18px 40px rgba(239,68,68,.5);
+    background:linear-gradient(135deg,#f87171,#ef4444);
+}
+/* Sections */
+
+section{
+    padding:80px 20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+
+
+.card{
+    background:rgba(255,255,255,.06);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.08);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+/* Skills */
+
+.info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.skill{
+    margin-bottom:20px;
+}
+
+.skill p{
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.bar{
+    width:100%;
+    height:12px;
+    background:#e2e8f0;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.fill{
+    width:0;
+    height:100%;
+    background:var(--primary);
+    transition:width 2s ease;
+}
+
+/* Projects */
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.project-card{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    padding:30px;
+    opacity:0;
+    transform:translateY(60px);
+    transition:.6s;
+    cursor:pointer;
+}
+
+.project-card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.project-card:hover{
+    transform:translateY(-12px);
+    border-color:#ef4444;
+    box-shadow:0 20px 40px rgba(239,68,68,.25);
+}
+
+/* Contact */
+
+.contact{
+    text-align:center;
+}
+
+.social{
+    margin-top:20px;
+}
+
+.social a{
+    display:inline-block;
+    margin:10px;
+    padding:12px 20px;
+    text-decoration:none;
+    background:var(--primary);
+    color:white;
+    border-radius:8px;
+}
+
+/* ABOUT */
+.about-card{
+    opacity:0;
+    transform:translateY(50px);
+    transition:.6s;
+    cursor:pointer;
+}
+
+.about-card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.about-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(239,68,68,.25);
+}
+
+/* EDUCATION */
+
+.education-card{
+    opacity:0;
+    transform:translateX(80px);
+    transition:.8s;
+}
+
+.education-card.show{
+    opacity:1;
+    transform:translateX(0);
+}
+
+.edu-box{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    border-left:5px solid var(--primary);
+    padding:18px;
+    border-radius:12px;
+    color:white;
+    transition:.4s;
+}
+
+.edu-box:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+
+
+/* CONTACT */
+
+.contact-card{
+    background:rgba(255,255,255,.06);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.08);
+    color:white;
+}
+.edu-box{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    border-left:5px solid var(--primary);
+    padding:18px;
+    border-radius:12px;
+    color:white;
+    transition:.4s;
+}
+
+.edu-box:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+
+.contact-card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+.contact-item{
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.15);
+    color:white;
+    padding:15px;
+    margin:15px auto;
+    max-width:500px;
+    border-radius:12px;
+    transition:.4s;
+}
+
+.contact-item:hover{
+    background:rgba(255,255,255,.2);
+    transform:translateX(10px);
+}   .project-card h3{
+    color:white;
+}
+
+.project-card p{
+    color:#cbd5e1;
+}
+.skill p{
+    color:white;
+}
+.education-card h3,
+.education-card h4{
+    color:white;
+}
+
+.education-card p{
+    color:#cbd5e1;
+}
+.about-card h3{
+    color:white;
+    font-size:28px;
+    transition:.4s;
+}
+
+.about-card:hover h3{
+    color:#ef4444;
+    letter-spacing:1px;
+}
+.about-card h3::after{
+    content:"";
+    display:block;
+    width:70px;
+    height:4px;
+    background:#ef4444;
+    margin-top:8px;
+    border-radius:10px;
+    transition:.4s;
+}
+
+.about-card:hover h3::after{
+    width:120px;
+}
+
+.about-card p{
+    color:#cbd5e1;
+}
+.hero{
+    position:relative;
+}
+.hero-content{
+    position:relative;
+    z-index:10;
+}
+
+/* SOCIAL */
+
+.social a{
+    transition:.4s;
+}
+
+.social a:hover{
+    transform:translateY(-6px) scale(1.05);
+}
+/* Footer */
+.contact-text{
+    color:#cbd5e1;
+    margin:20px auto;
+    max-width:550px;
+}
+.contact-item{
+    opacity:0;
+    transform:translateY(30px);
+    animation:slideUp .8s forwards;
+}
+
+.contact-item:nth-child(1){animation-delay:.2s;}
+.contact-item:nth-child(2){animation-delay:.4s;}
+.contact-item:nth-child(3){animation-delay:.6s;}
+
+@keyframes slideUp{
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+footer{
+
+background:#020617;
+
+border-top:1px solid rgba(255,255,255,.08);
+
+color:#94a3b8;
+
+}
+/* Responsive */
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+
+    .projects{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">MADHANAKANT</div>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Hi, I'm<br>
+<span>Madhanakant K.K</span>
+</h1>
+
+<h2 id="typing"></h2>
+
+<p>
+B.Tech Information Technology Student passionate about Java Development,
+Backend Technologies, MySQL, Problem Solving and Software Engineering.
+</p>
+
+<a href="Madhanakant final resume.pdf" class="btn" download>
+Download Resume
+</a>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<div class="container">
+
+<h2 class="section-title">About Me</h2>
+
+<div class="card about-card">
+    <h3>Who Am I?</h3>
+    <br>
+
+    <p>
+        I'm <strong>Madhanakant K.K</strong>, a passionate B.Tech Information
+        Technology student with a strong interest in software development,
+        backend technologies, and problem solving.
+    </p>
+
+    <br>
+
+    <p>
+        I enjoy building practical applications using Java, Python,
+        HTML, CSS and JavaScript. I continuously improve my programming
+        skills by working on projects and learning new technologies.
+    </p>
+
+    <br>
+
+    <p>
+        My goal is to become a skilled Java Backend Developer and
+        contribute to building scalable and efficient software solutions.
+    </p>
+
+    <br>
+
+    <p>
+        Apart from coding, I enjoy exploring new technologies,
+        improving my logical thinking through coding challenges,
+        and continuously learning modern software development practices.
+    </p>
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<div class="container">
+
+<h2 class="section-title">Skills & Education</h2>
+
+<div class="info-grid">
+
+<div class="card">
+
+<h3>Technical Skills</h3>
+<br>
+
+<div class="skill">
+<p>Java - 80%</p>
+<div class="bar"><div class="fill" data-width="80"></div></div>
+</div>
+
+<div class="skill">
+<p>Python - 75%</p>
+<div class="bar"><div class="fill" data-width="75"></div></div>
+</div>
+
+<div class="skill">
+<p>MySQL - 75%</p>
+<div class="bar"><div class="fill" data-width="75"></div></div>
+</div>
+
+<div class="skill">
+<p>HTML - 90%</p>
+<div class="bar"><div class="fill" data-width="90"></div></div>
+</div>
+
+<div class="skill">
+<p>CSS - 90%</p>
+<div class="bar"><div class="fill" data-width="90"></div></div>
+</div>
+
+<div class="skill">
+<p>JavaScript - 80%</p>
+<div class="bar"><div class="fill" data-width="80"></div></div>
+</div>
+
+</div>
+
+<div class="card education-card">
+
+<h3>🎓 Education</h3>
+
+<br>
+
+<div class="edu-box">
+    <h4>B.Tech Information Technology</h4>
+    <p>Hindusthan College of Engineering and Technology</p>
+    <p>2024 - 2028</p>
+    <p><strong>CGPA : 9.2</strong></p>
+</div>
+
+<br>
+
+<div class="edu-box">
+    <h4>Higher Secondary (12th)</h4>
+    <p>86.3%</p>
+</div>
+
+<br>
+
+<div class="edu-box">
+    <h4>SSLC (10th)</h4>
+    <p>83.8%</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<div class="container">
+
+<h2 class="section-title">Projects</h2>
+
+<div class="projects">
+
+<div class="project-card">
+<h3>To-Do List Application</h3>
+<p>Task management application using HTML, CSS and JavaScript.</p>
+</div>
+
+<div class="project-card">
+<h3>Rock Paper Scissors Game</h3>
+<p>Interactive game developed using JavaScript.</p>
+</div>
+
+<div class="project-card">
+<h3>Student Grade Calculator</h3>
+<p>Java application for calculating student grades.</p>
+</div>
+
+<div class="project-card">
+<h3>Password Generator</h3>
+<p>Secure password generation application using Java.</p>
+</div>
+
+<div class="project-card">
+<h3>Tic Tac Toe</h3>
+<p>Console-based Java game.</p>
+</div>
+
+<div class="project-card">
+<h3>Product Display Website</h3>
+<p>Responsive e-commerce product showcase webpage.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="container">
+
+<h2 class="section-title">Contact</h2>
+<div class="card contact-card">
+
+<h3>Let's Build Something Amazing Together 🚀</h3>
+
+<p class="contact-text">
+I'm always open to internships, collaborations and exciting opportunities.
+Feel free to reach out!
+</p>
+
+<br>
+
+<div class="contact-item">
+    📍 <strong>Location:</strong> Coimbatore, Tamil Nadu
+</div>
+
+<div class="contact-item">
+    📧 <strong>Email:</strong> madhanakantkk@gmail.com
+</div>
+
+<div class="contact-item">
+    📱 <strong>Phone:</strong> +91 8072752685
+</div>
+
+<br>
+
+<div class="social">
+
+<a href="https://github.com/Madhanakant" target="_blank">
+GitHub
+</a>
+
+<a href="https://www.linkedin.com/in/madhanakant-k-k-b013a9353/" target="_blank">
+LinkedIn
+</a>
+
+</div>
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+
+</section>
+
+<footer>
+<p>© 2026 Madhanakant K.K | Portfolio</p>
+</footer>
+
+<script>
+
+/* Typing Effect */
+
+const text = "Aspiring Java Backend Developer";
+const typing = document.getElementById("typing");
+let i = 0;
+
+function typeWriter(){
+    if(i < text.length){
+        typing.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter,100);
+    }
+}
+typeWriter();
+
+/* Skill Bar Animation */
+
+const bars = document.querySelectorAll(".fill");
+
+const skillObserver = new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+const width = entry.target.dataset.width;
+entry.target.style.width = width + "%";
+
+}
+
+});
+
+},{threshold:0.4});
+
+bars.forEach(bar=>skillObserver.observe(bar));
+
+/* Project Animation */
+
+const projects = document.querySelectorAll(".project-card");
+
+const projectObserver = new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+
+});
+
+},{threshold:0.2});
+
+projects.forEach(project=>{
+projectObserver.observe(project);
+});
+/* About, Education & Contact Animation */
+
+const animatedCards = document.querySelectorAll(
+".about-card,.education-card,.contact-card"
+);
+
+const cardObserver = new IntersectionObserver(entries=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+
+    });
+
+},{
+    threshold:0.3
+});
+
+animatedCards.forEach(card=>{
+    cardObserver.observe(card);
+});
+</script>
+
+</body>
+</html>
